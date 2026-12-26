@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+dist/
+
+# Test output
+TestResults/
+*.trx
+*.binlog
+
+# IDE / user state
+.vs/
+.idea/
+*.user
+*.suo
+*.tmp
+
+# Logs
+*.log
+logs/
+
+# Local scratch/evidence.
+# docs/screenshots/ is intentionally NOT ignored: the demo screenshots are committed.
+research/
+
+# OS noise
+.DS_Store
+Thumbs.db

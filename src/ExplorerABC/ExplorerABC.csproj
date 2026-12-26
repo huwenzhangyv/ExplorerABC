@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ExplorerABC</RootNamespace>
+    <AssemblyName>ExplorerABC</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.4.1</Version>
+    <FileVersion>1.4.1.0</FileVersion>
+    <AssemblyVersion>1.4.1.0</AssemblyVersion>
+    <!-- Keep the shipped exe reproducible across doc-only commits: without this, the git
+         commit hash is embedded in InformationalVersion and every README edit changes the
+         exe SHA-256. Release hashes are recorded in dist\SHA256SUMS.txt. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>ExplorerABC</Product>
+    <Description>Alphabet index bar for Windows 11 File Explorer</Description>
+    <Copyright>Copyright (c) 2026 ExplorerABC contributors</Copyright>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <TieredPGO>true</TieredPGO>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Only the tray icon uses WinForms; referencing just that framework avoids pulling
+         System.Drawing's implicit usings into the WPF files (Point/Color/Brush ambiguity). -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <EmbeddedResource Include="Bridge\ExplorerBridge.ps1" LogicalName="ExplorerABC.Bridge.ExplorerBridge.ps1" />
+  </ItemGroup>
+
+</Project>

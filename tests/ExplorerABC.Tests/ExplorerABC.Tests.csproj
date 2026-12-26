@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>ExplorerABC.Tests</RootNamespace>
+    <AssemblyName>ExplorerABC.Tests</AssemblyName>
+    <NeutralLanguage>zh-CN</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 17.10.0 is pinned deliberately: testhost in Microsoft.NET.Test.Sdk >= 17.11 opens a handle to
+         its parent process (SetParentProcessExitCallback) and dies with Win32Exception (5) "Access is
+         denied" in sandboxed / restricted-token environments such as this one. 17.10.0 runs headless
+         everywhere. See https://github.com/microsoft/vstest/issues/10402. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The units under test are pure logic and depend on nothing else in the app. They are
+         compile-linked straight from src (the real files, not copies) so the test build stays
+         headless: no WPF/WinExe, no tray/bridge, no Explorer, and nothing is written outside this
+         folder. -->
+    <Compile Include="..\..\src\ExplorerABC\InitialClassifier.cs" Link="Linked\InitialClassifier.cs" />
+    <Compile Include="..\..\src\ExplorerABC\Core\IndexModel.cs" Link="Linked\IndexModel.cs" />
+    <Compile Include="..\..\src\ExplorerABC\Core\NameOrder.cs" Link="Linked\NameOrder.cs" />
+    <Compile Include="..\..\src\ExplorerABC\Core\OverlayLayout.cs" Link="Linked\OverlayLayout.cs" />
+    <Compile Include="..\..\src\ExplorerABC\Core\ScrollMath.cs" Link="Linked\ScrollMath.cs" />
+    <Compile Include="..\..\src\ExplorerABC\Core\ViewGate.cs" Link="Linked\ViewGate.cs" />
+  </ItemGroup>
+
+</Project>
