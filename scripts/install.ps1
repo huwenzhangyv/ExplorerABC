@@ -6,7 +6,7 @@
     Run this script from the extracted release folder (next to ExplorerABC.exe):
         powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
     or point it at a release folder:
-        powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Source .\ExplorerABC-v1.4.1-win-x64
+        powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Source .\ExplorerABC-v1.5.0-win-x64
 
     It copies the release to %LOCALAPPDATA%\Programs\ExplorerABC, creates a Desktop shortcut and a
     Start Menu shortcut, and optionally registers the app to start with Windows. No files outside

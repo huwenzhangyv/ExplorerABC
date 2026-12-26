@@ -33,6 +33,13 @@
     <Compile Include="..\..\src\ExplorerABC\Core\OverlayLayout.cs" Link="Linked\OverlayLayout.cs" />
     <Compile Include="..\..\src\ExplorerABC\Core\ScrollMath.cs" Link="Linked\ScrollMath.cs" />
     <Compile Include="..\..\src\ExplorerABC\Core\ViewGate.cs" Link="Linked\ViewGate.cs" />
+    <Compile Include="..\..\src\ExplorerABC\Services\AutoStartService.cs" Link="Linked\AutoStartService.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- AutoStartService uses Microsoft.Win32.Registry (HKCU Run). The tests exercise it against a
+         private key under HKCU\Software\ExplorerABC-Tests, never the real Run key. -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
   </ItemGroup>
 
 </Project>

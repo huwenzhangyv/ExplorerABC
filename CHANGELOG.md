@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- 托盘图标右键新增「开机自启」勾选开关：写入当前用户 Run 项（`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`，无需管理员权限）；再次点击取消；每次打开菜单都会读取真实状态。
+- 与安装脚本的 `-StartWithWindows`、卸载脚本的自动清理共用同一个注册表值；安装/卸载脚本无需额外改动。
+- README 与发布包版本更新至 1.5.0。
+
 ## 1.4.1
 
 - 修复普通（非置顶）窗口拖动时索引条不实时跟随的问题（z-order 自插入修正）。

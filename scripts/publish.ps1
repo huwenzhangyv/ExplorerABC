@@ -11,7 +11,7 @@
                                                     framework-dependent builds also contain the .NET runtime files)
       dist\ExplorerABC-v<Version>-<Runtime>.zip    (unless -NoZip)
 
-    -Version defaults to the <Version> value in src\ExplorerABC\ExplorerABC.csproj (currently 1.4.1).
+    -Version defaults to the <Version> value in src\ExplorerABC\ExplorerABC.csproj (currently 1.5.0).
     The existing output folder is removed first, so the result is always fresh; an existing zip is
     removed only when a new zip is being created.
 

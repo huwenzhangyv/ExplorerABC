@@ -11,9 +11,9 @@
     <AssemblyName>ExplorerABC</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>1.4.1</Version>
-    <FileVersion>1.4.1.0</FileVersion>
-    <AssemblyVersion>1.4.1.0</AssemblyVersion>
+    <Version>1.5.0</Version>
+    <FileVersion>1.5.0.0</FileVersion>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
     <!-- Keep the shipped exe reproducible across doc-only commits: without this, the git
          commit hash is embedded in InformationalVersion and every README edit changes the
          exe SHA-256. Release hashes are recorded in dist\SHA256SUMS.txt. -->

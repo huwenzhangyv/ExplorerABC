@@ -31,15 +31,15 @@
 
 ## 安装
 
-1. 在 [Releases](https://github.com/huwenzhangyv/ExplorerABC/releases/latest) 下载 `ExplorerABC-v1.4.1-win-x64.zip` 并解压（免安装、自带运行时，需要 64 位 Windows 11）。
+1. 在 [Releases](https://github.com/huwenzhangyv/ExplorerABC/releases/latest) 下载 `ExplorerABC-v1.5.0-win-x64.zip` 并解压（免安装、自带运行时，需要 64 位 Windows 11）。
 2. 运行 `install.ps1` 安装（创建桌面/开始菜单快捷方式，并复制到 `%LOCALAPPDATA%\Programs\ExplorerABC`）：
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-   也可以直接双击 `ExplorerABC.exe` 免安装运行。
-3. 卸载：运行 `uninstall.ps1`（默认连同日志一起删除；加 `-KeepData` 保留日志）。
+   也可以直接双击 `ExplorerABC.exe` 免安装运行。想安装时直接开启开机自启，可加 `-StartWithWindows`；安装后也可以在托盘右键里随时开关。
+3. 卸载：运行 `uninstall.ps1`（默认连同日志和开机自启项一起删除；加 `-KeepData` 保留日志）。
 
 启动后打开任意文件夹，切到「详细信息」并按「名称」排序（升序或降序），右侧就会出现字母栏。若没看到：
 
@@ -52,7 +52,8 @@
 - **点击字母**：跳到并选中该字母的第一个目标；同字母有多段时继续点击循环。
 - **按住字母上下拖动**：经过的字母实时跳转，松手停在当前字母。
 - **按住后向左/右拖出索引栏**：取消这次拖动（按下时已经发生的选中会保留）。
-- **托盘图标右键**：刷新 / 退出。
+- **托盘图标右键**：刷新索引 / **开机自启**（勾选开关）/ 退出。
+- **开机自启**：在任务栏右下角「隐藏的图标」里找到 ExplorerABC 托盘图标，右键勾选「开机自启」；再点一次取消。它写入当前用户注册表 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`，不需要管理员权限；卸载时会自动清理。
 
 命令行参数：
 
